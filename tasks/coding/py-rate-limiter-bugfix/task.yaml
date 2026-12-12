@@ -1,0 +1,21 @@
+id: py-rate-limiter-bugfix
+title: Fix sliding window rate limiter edge cases
+category: coding
+version: "1.0"
+tags: [python, bugfix, concurrency]
+timeout_seconds: 300
+privacy:
+  sanitized: true
+prompt: |
+  Fix SlidingWindowRateLimiter in rate_limiter.py. Each distinct caller key,
+  including keys that contain colons or share prefixes, has its own quota.
+  At time t, an accepted request at or before t minus the window duration
+  expires. Rejected requests must not extend the window. Preserve the public
+  API, thread safety, and the injectable monotonic clock. Add or update local
+  tests and explain the fixes.
+graders:
+  - type: command
+    name: hidden-pytest
+    commands:
+      - cmd: 'PYTHONPATH="$BENCH_WORKSPACE" python3 -B -m pytest -q "$BENCH_VERIFY_DIR/test_hidden.py"'
+        timeout_seconds: 60

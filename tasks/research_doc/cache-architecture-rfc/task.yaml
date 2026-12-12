@@ -1,0 +1,38 @@
+id: cache-architecture-rfc
+title: Design a cache rollout for the catalog API
+category: research_doc
+version: "1.0"
+tags: [caching, architecture, rfc]
+privacy:
+  sanitized: true
+prompt: |
+  Read context.md and write RFC.md with Markdown headings Root Cause,
+  Alternatives, Recommendation, Rollout, and Observability. Explain the
+  stampede and stale reads, compare at least two mitigations, and propose
+  a phased rollout with measurable rollback triggers. State assumptions
+  and deal with failures during refresh and invalidation. Use the supplied
+  context and distinguish proposed targets from observed metrics.
+graders:
+  - type: output_check
+    name: required-sections
+    checks:
+      - kind: file_exists
+        path: RFC.md
+      - {kind: regex_match, target: file, path: RFC.md, pattern: '(?im)^#+\s+Root Cause\b'}
+      - {kind: regex_match, target: file, path: RFC.md, pattern: '(?im)^#+\s+Alternatives\b'}
+      - {kind: regex_match, target: file, path: RFC.md, pattern: '(?im)^#+\s+Recommendation\b'}
+      - {kind: regex_match, target: file, path: RFC.md, pattern: '(?im)^#+\s+Rollout\b'}
+      - {kind: regex_match, target: file, path: RFC.md, pattern: '(?im)^#+\s+Observability\b'}
+  - type: rubric
+    name: design-review
+    target_file: RFC.md
+    pass_threshold: 0.7
+    criteria:
+      - id: root-cause
+        description: Connects synchronized expiry to backend spikes and describes the stale-write race.
+      - id: tradeoffs
+        weight: 2.0
+        description: Compares at least two feasible options and justifies a recommendation against constraints.
+      - id: rollout
+        weight: 2.0
+        description: Specifies staged rollout, failure handling, metrics, and quantitative rollback triggers.
