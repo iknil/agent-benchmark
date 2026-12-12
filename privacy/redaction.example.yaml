@@ -1,0 +1,8 @@
+# Copy to the ignored local redaction map and replace these synthetic examples.
+case_sensitive: false
+replacements:
+  example-project: service-alpha
+  legacy.example.test: api.example.test
+  old@example.com: alice@example.com
+deny_terms:
+  - placeholder-codename

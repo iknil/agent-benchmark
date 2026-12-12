@@ -1,0 +1,7 @@
+{"service":"catalog","endpoint":"/items","status":200,"latency_ms":18,"ip":"192.0.2.12","host":"catalog.example.test"}
+{"service":"catalog","endpoint":"/items","status":200,"latency_ms":22,"ip":"192.0.2.13","host":"catalog.example.test"}
+{"service":"catalog","endpoint":"/search","status":200,"latency_ms":38,"ip":"192.0.2.14","host":"catalog.example.test"}
+{"service":"catalog","endpoint":"/items","status":200,"latency_ms":19,"ip":"192.0.2.15","host":"catalog.example.test"}
+{"service":"catalog","endpoint":"/search","status":503,"latency_ms":90,"ip":"192.0.2.16","host":"catalog.example.test"}
+{"service":"checkout","endpoint":"/checkout","status":201,"latency_ms":65,"ip":"192.0.2.17","host":"checkout.example.test"}
+{"service":"checkout","endpoint":"/checkout","status":500,"latency_ms":130,"ip":"192.0.2.18","host":"checkout.example.test"}

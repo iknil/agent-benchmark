@@ -1,0 +1,33 @@
+targets:
+  - id: codex-default
+    harness: codex
+    model: null
+    enabled: true
+    timeout_seconds: 300
+    options:
+      sandbox: workspace-write
+      extra_args: []
+  - id: agy-default
+    harness: antigravity
+    model: null
+    enabled: true
+    options:
+      mode: auto
+      effort: medium
+      extra_args: []
+  - id: dsh-headless
+    harness: dsh
+    model: null
+    enabled: true
+    options:
+      profile: headless
+      provider: null
+      permission_mode: workspace-write
+      approval_policy: never
+      extra_args: []
+  - id: mock-smoke
+    harness: mock
+    model: mock-v1
+    enabled: false
+    options:
+      mode: echo

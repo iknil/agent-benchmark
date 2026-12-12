@@ -1,0 +1,32 @@
+id: log-summary-pipeline
+title: Aggregate structured request logs
+category: automation
+version: "1.0"
+tags: [jsonl, logs, reporting]
+privacy:
+  sanitized: true
+prompt: |
+  Write and run a script that reads logs/app.jsonl and writes
+  output/summary.json. The output object must contain request_counts_by_endpoint
+  (endpoint to request count), error_rate (fraction of all requests with HTTP
+  status >= 500), and p95_latency_ms_by_service (service to p95 latency in ms).
+  Use the nearest-rank percentile: sort each service's latencies, take the
+  value at one-based position ceil(0.95 * number of requests).
+  Endpoints are the values of the endpoint field. Use the standard library.
+graders:
+  - type: output_check
+    name: summary-shape
+    checks:
+      - kind: file_exists
+        path: output/summary.json
+      - kind: json_subset
+        target: file
+        path: output/summary.json
+        expected:
+          request_counts_by_endpoint: {/items: 3, /search: 2, /checkout: 2}
+          error_rate: 0.2857142857142857
+          p95_latency_ms_by_service: {catalog: 90, checkout: 130}
+  - type: command
+    name: verify-percentiles
+    commands:
+      - cmd: 'python3 "$BENCH_VERIFY_DIR/check_summary.py"'
